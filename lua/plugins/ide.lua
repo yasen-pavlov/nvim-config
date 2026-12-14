@@ -4,15 +4,21 @@ local load_config = function(plugin)
 	end
 end
 
+local lazydev_library = {
+	{ path = 'luvit-meta/library', words = { 'vim%.uv' } },
+}
+local hl_stubs = '~/.local/share/hl-stubs'
+if vim.fn.isdirectory(vim.fn.expand(hl_stubs)) == 1 then
+	table.insert(lazydev_library, { path = hl_stubs, words = { 'hl%.' } })
+end
+
 return {
 	-- lazydev
 	{
 		'folke/lazydev.nvim',
 		ft = 'lua',
 		opts = {
-			library = {
-				{ path = 'luvit-meta/library', words = { 'vim%.uv' } },
-			},
+			library = lazydev_library,
 		},
 	},
 
